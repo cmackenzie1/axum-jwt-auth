@@ -7,14 +7,19 @@ fmt:
 lint:
     cargo clippy --all-features -- -D warnings
 
-test:
-    cargo nextest run --no-fail-fast --all-features
+test: test-default-features test-aws-lc-features
+
+test-default-features:
+    cargo nextest run --no-fail-fast
+
+test-aws-lc-features:
+    cargo nextest run --no-fail-fast --no-default-features --features aws_lc_rs
 
 build:
     cargo build --all-features
 
 coverage:
-    cargo llvm-cov nextest --all-features
+    cargo llvm-cov nextest
 
 check: fmt lint test
 

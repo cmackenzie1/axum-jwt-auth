@@ -1,4 +1,4 @@
-.PHONY: all setup fmt lint test coverage watch-test watch-lint audit clean build release check update help
+.PHONY: all setup fmt lint test test-default-features test-aws-lc-features coverage watch-test watch-lint audit clean build release check update help
 
 # Default target when running just 'make'
 all: help
@@ -21,13 +21,18 @@ fmt:
 lint:
 	@cargo clippy --all-features -- -D warnings
 
-# Run tests using nextest
-test:
-	@cargo nextest run --no-fail-fast --all-features
+# Run the full suite with each JWT backend.
+test: test-default-features test-aws-lc-features
+
+test-default-features:
+	@cargo nextest run --no-fail-fast
+
+test-aws-lc-features:
+	@cargo nextest run --no-fail-fast --no-default-features --features aws_lc_rs
 
 # Run tests with coverage report
 coverage:
-	@cargo llvm-cov nextest --all-features
+	@cargo llvm-cov nextest
 
 # Clean build artifacts
 clean:
@@ -58,7 +63,9 @@ help:
 	@echo "${BLUE}make setup${RESET}        - Install all dependencies and tools"
 	@echo "${BLUE}make fmt${RESET}          - Format code"
 	@echo "${BLUE}make lint${RESET}         - Run clippy with all features"
-	@echo "${BLUE}make test${RESET}         - Run tests using nextest"
+	@echo "${BLUE}make test${RESET}                   - Run both JWT backend test suites"
+	@echo "${BLUE}make test-default-features${RESET}  - Run tests with the default features"
+	@echo "${BLUE}make test-aws-lc-features${RESET}   - Run tests with the AWS-LC JWT backend"
 	@echo "${BLUE}make coverage${RESET}     - Run tests with coverage report"
 	@echo "${BLUE}make clean${RESET}        - Clean build artifacts"
 	@echo "${BLUE}make build${RESET}        - Build with all features"
