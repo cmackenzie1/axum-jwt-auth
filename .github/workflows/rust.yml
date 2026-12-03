@@ -29,6 +29,9 @@ jobs:
       - name: Run tests (with coverage)
         run: cargo llvm-cov nextest --profile ci
 
+      - name: Run tests with AWS-LC
+        run: cargo nextest run --profile ci --no-default-features --features aws_lc_rs
+
       - name: Generate coverage report
         run: cargo llvm-cov report --lcov --output-path lcov.info
 

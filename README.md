@@ -12,6 +12,19 @@ JWT authentication middleware for Axum. Supports local keys and remote JWKS with
 cargo add axum-jwt-auth
 ```
 
+The default features use RustCrypto for JWT verification and rustls for HTTPS.
+To use AWS-LC with the default HTTPS support, install with:
+
+```bash
+cargo add axum-jwt-auth --no-default-features --features aws_lc_rs,rustls-tls
+```
+
+If you disable default features to choose your own TLS settings, enable
+`rust_crypto` explicitly to keep the RustCrypto JWT backend. Keep exactly one
+JWT backend enabled across the dependency graph for automatic provider
+selection. If Cargo enables both, install the desired
+`jsonwebtoken` provider at application startup before verifying tokens.
+
 ## Quick Start
 
 ```rust
